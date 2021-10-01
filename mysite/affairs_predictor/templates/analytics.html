@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Dashboard - Pakistani Affairs Prediction</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            margin: 0 0 10px 0;
+            font-size: 2.5em;
+        }
+
+        .stat-card p {
+            margin: 0;
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .section h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 5px;
+        }
+
+        .city-stats, .env-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .mini-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .mini-card h4 {
+            margin: 0 0 10px 0;
+            color: #2c3e50;
+        }
+
+        .mini-card .stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9em;
+        }
+
+        .recent-predictions {
+            overflow-x: auto;
+        }
+
+        .predictions-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .predictions-table th,
+        .predictions-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .predictions-table th {
+            background: #667eea;
+            color: white;
+        }
+
+        .risk-high {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        .risk-low {
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .back-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                padding: 20px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Analytics Dashboard</h1>
+            <p>Pakistani Affairs Prediction Statistics</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>{{ total_predictions }}</h3>
+                <p>Total Predictions</p>
+            </div>
+            <div class="stat-card">
+                <h3>{{ high_risk_count }}</h3>
+                <p>High Risk Cases</p>
+            </div>
+            <div class="stat-card">
+                <h3>{% if total_predictions > 0 %}{{ high_risk_count|floatformat:0 }}/{{ total_predictions|floatformat:0 }}{% else %}0%{% endif %}</h3>
+                <p>Risk Percentage</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🏙️ City-wise Statistics</h2>
+            <div class="city-stats">
+                {% for city_id, stats in city_stats.items %}
+                <div class="mini-card">
+                    <h4>
+                        {% if city_id == 1 %}Karachi
+                        {% elif city_id == 2 %}Lahore
+                        {% elif city_id == 3 %}Islamabad
+                        {% elif city_id == 4 %}Rawalpindi
+                        {% elif city_id == 5 %}Faisalabad
+                        {% else %}Other Cities
+                        {% endif %}
+                    </h4>
+                    <div class="stats">
+                        <span>Total: {{ stats.total }}</span>
+                        <span class="risk-high">High Risk: {{ stats.high_risk }}</span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🏢 Environment-wise Statistics</h2>
+            <div class="env-stats">
+                {% for env_id, stats in env_stats.items %}
+                <div class="mini-card">
+                    <h4>
+                        {% if env_id == 1 %}Universities
+                        {% elif env_id == 2 %}Corporate Offices
+                        {% elif env_id == 3 %}Government Offices
+                        {% else %}Other Workplaces
+                        {% endif %}
+                    </h4>
+                    <div class="stats">
+                        <span>Total: {{ stats.total }}</span>
+                        <span class="risk-high">High Risk: {{ stats.high_risk }}</span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        {% if recent_predictions %}
+        <div class="section">
+            <h2>📋 Recent Predictions</h2>
+            <div class="recent-predictions">
+                <table class="predictions-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Age</th>
+                            <th>City</th>
+                            <th>Environment</th>
+                            <th>Risk Level</th>
+                            <th>Probability</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for prediction in recent_predictions %}
+                        <tr>
+                            <td>{{ prediction.name }}</td>
+                            <td>{{ prediction.age }}</td>
+                            <td>
+                                {% if prediction.city == 1 %}Karachi
+                                {% elif prediction.city == 2 %}Lahore
+                                {% elif prediction.city == 3 %}Islamabad
+                                {% elif prediction.city == 4 %}Rawalpindi
+                                {% elif prediction.city == 5 %}Faisalabad
+                                {% else %}Other
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if prediction.environment == 1 %}University
+                                {% elif prediction.environment == 2 %}Corporate
+                                {% elif prediction.environment == 3 %}Government
+                                {% else %}Other
+                                {% endif %}
+                            </td>
+                            <td class="{% if prediction.prediction_result == 1 %}risk-high{% else %}risk-low{% endif %}">
+                                {% if prediction.prediction_result == 1 %}High Risk{% else %}Low Risk{% endif %}
+                            </td>
+                            <td>{{ prediction.prediction_probability|floatformat:2 }}</td>
+                            <td>{{ prediction.created_at|date:"M d, Y" }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="back-link">
+            <a href="{% url 'homepage' %}">← Back to Prediction Tool</a>
+        </div>
+    </div>
+</body>
+</html>

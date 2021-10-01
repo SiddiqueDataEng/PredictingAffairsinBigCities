@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pakistani Affairs Prediction - Big Cities, Universities & Offices</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2.2em;
+        }
+
+        .header p {
+            color: #7f8c8d;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+            box-sizing: border-box;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .result-section {
+            margin-top: 30px;
+            padding: 25px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 10px;
+            color: white;
+            text-align: center;
+        }
+
+        .result-section h2 {
+            margin-bottom: 15px;
+            font-size: 1.8em;
+        }
+
+        .risk-level {
+            font-size: 1.4em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .probability {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .section-title {
+            background: #34495e;
+            color: white;
+            padding: 10px 15px;
+            margin: 20px -30px 15px -30px;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .info-text {
+            background: #ecf0f1;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            color: #2c3e50;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+
+        .analytics-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .analytics-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .analytics-link a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+            }
+            
+            .container {
+                margin: 10px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🇵🇰 Pakistani Affairs Risk Predictor</h1>
+            <p>Analyzing relationship patterns in Big Cities, Universities & Offices</p>
+            <p><em>Using Social Media & Direct Contact Data</em></p>
+        </div>
+
+        <div class="info-text">
+            <strong>Research Focus:</strong> This tool analyzes affair risk patterns in Pakistani urban environments including major cities (Karachi, Lahore, Islamabad), universities, and corporate offices, considering social media usage and direct contact patterns.
+        </div>
+
+        <form method="post" action="">
+            {% csrf_token %}
+            
+            <div class="section-title">👤 Personal Information</div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="name">Full Name:</label>
+                    <input type="text" id="name" name="name" placeholder="Enter full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="age">Age:</label>
+                    <input type="number" id="age" name="age" min="18" max="80" placeholder="Age" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="yrs_married">Years Married:</label>
+                    <input type="number" id="yrs_married" name="yrs_married" min="0" max="50" placeholder="Years married" required>
+                </div>
+                <div class="form-group">
+                    <label for="children">Number of Children:</label>
+                    <input type="number" id="children" name="children" min="0" max="10" placeholder="Number of children" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="education">Education Level:</label>
+                    <select id="education" name="education" required>
+                        <option value="">Select Education Level</option>
+                        <option value="10">Matric (10th)</option>
+                        <option value="12">Intermediate (12th)</option>
+                        <option value="14">Bachelor's (14 years)</option>
+                        <option value="16">Master's (16 years)</option>
+                        <option value="18">PhD/Professional (18+ years)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="occupation">Occupation Level (1-6):</label>
+                    <select id="occupation" name="occupation" required>
+                        <option value="">Select Occupation Level</option>
+                        <option value="1">Student/Unemployed</option>
+                        <option value="2">Entry Level</option>
+                        <option value="3">Mid Level</option>
+                        <option value="4">Senior Level</option>
+                        <option value="5">Management</option>
+                        <option value="6">Executive</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="section-title">💑 Relationship Information</div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="rate_marriage">Rate Your Marriage (1-5):</label>
+                    <select id="rate_marriage" name="rate_marriage" required>
+                        <option value="">Rate your marriage</option>
+                        <option value="1">1 - Very Poor</option>
+                        <option value="2">2 - Poor</option>
+                        <option value="3">3 - Average</option>
+                        <option value="4">4 - Good</option>
+                        <option value="5">5 - Excellent</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="religious">Religious Level (1-4):</label>
+                    <select id="religious" name="religious" required>
+                        <option value="">Select Religious Level</option>
+                        <option value="1">Not Religious</option>
+                        <option value="2">Slightly Religious</option>
+                        <option value="3">Moderately Religious</option>
+                        <option value="4">Very Religious</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="section-title">🏙️ Location & Environment</div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="city">City:</label>
+                    <select id="city" name="city" required>
+                        <option value="">Select City</option>
+                        <option value="1">Karachi</option>
+                        <option value="2">Lahore</option>
+                        <option value="3">Islamabad</option>
+                        <option value="4">Rawalpindi</option>
+                        <option value="5">Faisalabad</option>
+                        <option value="6">Other Pakistani City</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="environment">Primary Environment:</label>
+                    <select id="environment" name="environment" required>
+                        <option value="">Select Environment</option>
+                        <option value="1">University/Educational Institution</option>
+                        <option value="2">Corporate Office</option>
+                        <option value="3">Government Office</option>
+                        <option value="4">Other Workplace</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="section-title">📱 Social Media & Contact Patterns</div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="social_media_usage">Overall Social Media Usage:</label>
+                    <select id="social_media_usage" name="social_media_usage" required>
+                        <option value="">Select Usage Level</option>
+                        <option value="1">Low (< 1 hour/day)</option>
+                        <option value="2">Medium (1-3 hours/day)</option>
+                        <option value="3">High (3-6 hours/day)</option>
+                        <option value="4">Very High (> 6 hours/day)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="whatsapp_frequency">WhatsApp Usage:</label>
+                    <select id="whatsapp_frequency" name="whatsapp_frequency" required>
+                        <option value="">Select WhatsApp Usage</option>
+                        <option value="1">Rarely</option>
+                        <option value="2">Weekly</option>
+                        <option value="3">Daily</option>
+                        <option value="4">Multiple times daily</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="facebook_activity">Facebook Activity:</label>
+                    <select id="facebook_activity" name="facebook_activity" required>
+                        <option value="">Select Facebook Activity</option>
+                        <option value="1">No Account/Inactive</option>
+                        <option value="2">Occasional Use</option>
+                        <option value="3">Regular Use</option>
+                        <option value="4">Very Active</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="instagram_usage">Instagram Usage:</label>
+                    <select id="instagram_usage" name="instagram_usage" required>
+                        <option value="">Select Instagram Usage</option>
+                        <option value="1">No Account/Inactive</option>
+                        <option value="2">Occasional Use</option>
+                        <option value="3">Regular Use</option>
+                        <option value="4">Very Active</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="direct_contact_freq">Direct Contact with Opposite Gender:</label>
+                    <select id="direct_contact_freq" name="direct_contact_freq" required>
+                        <option value="">Select Contact Frequency</option>
+                        <option value="1">Rare/None</option>
+                        <option value="2">Weekly</option>
+                        <option value="3">Daily</option>
+                        <option value="4">Multiple times daily</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="work_hours_together">Hours Spent with Colleagues (per day):</label>
+                    <select id="work_hours_together" name="work_hours_together" required>
+                        <option value="">Select Hours</option>
+                        <option value="1">1-2 hours</option>
+                        <option value="2">2-4 hours</option>
+                        <option value="4">4-6 hours</option>
+                        <option value="6">6-8 hours</option>
+                        <option value="8">8+ hours</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">🔍 Analyze Affair Risk</button>
+        </form>
+
+        {% if result is not None %}
+        <div class="result-section">
+            <h2>📊 Analysis Results</h2>
+            <div class="risk-level">Risk Level: {{ risk_level }}</div>
+            <div class="probability">Probability Score: {{ probability|floatformat:2 }}</div>
+            <p style="margin-top: 15px; font-size: 0.95em; opacity: 0.9;">
+                {% if result == 1 %}
+                    ⚠️ Higher risk factors detected. Consider relationship counseling and communication improvement.
+                {% else %}
+                    ✅ Lower risk profile. Maintain healthy communication and boundaries.
+                {% endif %}
+            </p>
+        </div>
+        {% endif %}
+
+        <div class="analytics-link">
+            <a href="{% url 'analytics' %}">📈 View Analytics Dashboard</a>
+        </div>
+    </div>
+</body>
+</html>

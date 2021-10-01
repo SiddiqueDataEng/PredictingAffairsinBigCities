@@ -1,0 +1,51 @@
+Pakistani Affairs Prediction - Setup Instructions
+
+1. Create a project directory
+2. Build an environment for the project in the directory
+3. Set the mysite directory inside the above created directory
+4. Run the command: pip install -r requirements.txt
+5. Run the command, inside the mysite directory in console: python manage.py migrate
+6. Run the command in same directory: python manage.py runserver
+
+Project Structure:
+- PredictingAffairsinBigCities/
+  - Code/
+    - PakistaniAffairs.ipynb (Jupyter notebook for ML analysis)
+    - pakistani_affairs_data.csv (Sample dataset)
+    - mysite/ (Django web application)
+      - manage.py
+      - mysite/ (Django project settings)
+      - affairs_predictor/ (Django app)
+        - templates/ (HTML templates)
+        - views.py (Application logic)
+        - models.py (Database models)
+        - urls.py (URL routing)
+
+Features:
+- Predicts affair risk in Pakistani big cities, universities, and offices
+- Analyzes social media usage patterns (WhatsApp, Facebook, Instagram)
+- Considers direct contact frequency and work environment
+- Provides analytics dashboard with city-wise and environment-wise statistics
+- Responsive web interface with Pakistani context
+
+Cities Covered:
+1. Karachi
+2. Lahore  
+3. Islamabad
+4. Rawalpindi
+5. Faisalabad
+6. Other Pakistani Cities
+
+Environments:
+1. Universities/Educational Institutions
+2. Corporate Offices
+3. Government Offices
+4. Other Workplaces
+
+Social Media Analysis:
+- WhatsApp frequency
+- Facebook activity levels
+- Instagram usage patterns
+- Overall social media consumption
+- Direct contact with opposite gender
+- Work hours spent together

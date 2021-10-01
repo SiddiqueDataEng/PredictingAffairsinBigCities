@@ -1,0 +1,1 @@
+# Affairs Predictor Django App
